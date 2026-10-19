@@ -339,7 +339,8 @@ footer{background:var(--dark);color:var(--paper);--ln:var(--ln-inv)}
   <section id="hero">
     <div class="hero-media-wrap">
       <img src="assets/img/hero-poster.jpg" alt="Casa La Ceiba frente al Pacífico" id="heroPoster">
-      <video id="heroVideo" src="assets/video/hero-ceiba.mp4" autoplay muted loop playsinline preload="metadata"></video>
+      <!-- Video pendiente: al tenerlo, subir assets/video/hero-ceiba.mp4 y descomentar
+      <video id="heroVideo" src="assets/video/hero-ceiba.mp4" autoplay muted loop playsinline preload="metadata"></video> -->
     </div>
     <div class="hero-inner">
       <div class="hero-top">
@@ -704,9 +705,11 @@ const ROOMS=[
  {name:'Master Suite II',meta:'Terraza privada · Vista frontal al Pacífico',desc:'La segunda master, con la misma puesta de sol desde su terraza privada.',photos:['assets/img/rooms/master-2-a.jpg','assets/img/rooms/master-2-b.jpg','assets/img/rooms/master-2-c.jpg']},
  {name:'La Huerta Suite',meta:'Ducha exterior · Terraza con vista al mar',desc:'Baño interior completo más ducha exterior privada, un espacio de relax rodeado de naturaleza.',photos:['assets/img/rooms/huerta-a.jpg','assets/img/rooms/huerta-b.jpg','assets/img/rooms/huerta-c.jpg']},
  {name:'Suite IV',meta:'A/C · Ventilador · Vestidor',desc:'Luminosa y fresca, pensada para el descanso profundo.',photos:['assets/img/rooms/suite-4-a.jpg','assets/img/rooms/suite-4-b.jpg','assets/img/rooms/suite-4-c.jpg']},
- {name:'Suite V',meta:'A/C · Ventilador · Vestidor',desc:'Serenidad entre la vegetación, a pasos de la alberca infinita.',photos:['assets/img/rooms/suite-5-a.jpg','assets/img/rooms/suite-5-b.jpg','assets/img/rooms/suite-5-c.jpg']},
+ /* PENDIENTE fotos (suite-5-a/b/c.jpg) — descomentar al subirlas
+ {name:'Suite V',meta:'A/C · Ventilador · Vestidor',desc:'Serenidad entre la vegetación, a pasos de la alberca infinita.',photos:['assets/img/rooms/suite-5-a.jpg','assets/img/rooms/suite-5-b.jpg','assets/img/rooms/suite-5-c.jpg']}, */
  {name:'Recámara I',meta:'Baño completo · Ducha exterior',desc:'Una de las dos recámaras con baño interior y ducha exterior privada.',photos:['assets/img/rooms/bedroom-1-a.jpg','assets/img/rooms/bedroom-1-b.jpg','assets/img/rooms/bedroom-1-c.jpg']},
- {name:'Recámara II',meta:'Baño completo · Ducha exterior',desc:'Su gemela, ideal para niños o segundas parejas en el mismo viaje.',photos:['assets/img/rooms/bedroom-2-a.jpg','assets/img/rooms/bedroom-2-b.jpg','assets/img/rooms/bedroom-2-c.jpg']},
+ /* PENDIENTE fotos (bedroom-2-a/b/c.jpg)
+ {name:'Recámara II',meta:'Baño completo · Ducha exterior',desc:'Su gemela, ideal para niños o segundas parejas en el mismo viaje.',photos:['assets/img/rooms/bedroom-2-a.jpg','assets/img/rooms/bedroom-2-b.jpg','assets/img/rooms/bedroom-2-c.jpg']}, */
  {name:'Media Room',meta:'Medio baño · TV de cable · Surround',desc:'Sala multimedia con televisión por cable, sonido envolvente e internet inalámbrico.',photos:['assets/img/rooms/media-a.jpg','assets/img/rooms/media-b.jpg','assets/img/rooms/media-c.jpg']}
 ];
 const CHIPS='A/C · Ventilador · WiFi · Bluetooth · Closet';
@@ -749,8 +752,7 @@ idx.addEventListener('click',e=>{
 /* fallbacks de imagen */
 function fb(im){
   if(im.dataset.fb) return; im.dataset.fb=1;
-  const seed=(im.getAttribute('src')||'ceiba').split('/').pop().replace(/\.\w+$/,'');
-  im.src='https://picsum.photos/seed/'+seed+'/1200/900.jpg';
+  im.style.visibility='hidden'; /* sin fotos de stock */
 }
 qa('img').forEach(im=>im.addEventListener('error',()=>fb(im)));
 
