@@ -99,10 +99,10 @@ em{font-style:italic}
 .nav.solid{background:var(--bone);padding:14px var(--pad);box-shadow:0 1px 0 var(--line)}
 .nav.solid::before{opacity:0}
 
-.nav-links{display:flex;gap:30px;align-items:center}
+.nav-links{display:flex;gap:clamp(16px,2.2vw,30px);align-items:center}
 .nav-links a{
   font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:#fff;
-  position:relative;padding-block:4px;transition:color .4s
+  position:relative;padding-block:4px;transition:color .4s;white-space:nowrap
 }
 .nav-links a::after{
   content:'';position:absolute;left:0;bottom:0;width:100%;height:1px;
