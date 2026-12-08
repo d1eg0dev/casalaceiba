@@ -43,7 +43,7 @@ FORM = {
 #   local   — "assets/img/villa/" once `src/vendor_photos.py` has copied them
 #             into this repository. Switch to local BEFORE moving the domain,
 #             or the images disappear with the old site.
-PHOTO_BASE = "https://casalaceibacareyes.com/storage/2025/09/compressed_"
+PHOTO_BASE = "assets/img/villa/"
 # PHOTO_BASE = "assets/img/villa/"
 
 def P(name):
