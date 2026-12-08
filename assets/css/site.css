@@ -268,13 +268,18 @@ body.scrolled .scroll-cue{opacity:0}
 .rail-nav svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.2}
 
 /* ── gallery ────────────────────────────────────────────────────────── */
-.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+/* Two even columns: with four photographs that is a clean 2×2 and no gaps. */
+.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .gallery button{overflow:hidden;background:var(--sand-2);cursor:zoom-in;padding:0;display:block}
 .gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform 1s var(--ease)}
 .gallery button:hover img{transform:scale(1.05)}
-.gallery button:first-child{grid-column:span 2;grid-row:span 2}
-.gallery button:first-child img{aspect-ratio:4/3;height:100%}
-@media (max-width:640px){.gallery button:first-child{grid-column:span 1;grid-row:span 1}}
+/* an odd one out spans the full width rather than leaving a hole */
+.gallery button:last-child:nth-child(odd){grid-column:1/-1}
+.gallery button:last-child:nth-child(odd) img{aspect-ratio:16/7}
+@media (max-width:680px){
+  .gallery{grid-template-columns:1fr}
+  .gallery button:last-child:nth-child(odd) img{aspect-ratio:4/3}
+}
 
 /* ── chips ──────────────────────────────────────────────────────────── */
 .chips{display:flex;flex-wrap:wrap;gap:8px}
