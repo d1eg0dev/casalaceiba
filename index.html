@@ -827,7 +827,10 @@ body.menu-open .drawer{clip-path:inset(0 0 0 0)}
             <label for="fMsg">Anything we should know</label>
             <textarea id="fMsg" name="message" placeholder="The occasion, dietary preferences, transfers, anything at all."></textarea>
           </div>
+          <input type="text" id="company" name="company" tabindex="-1" autocomplete="off"
+                 aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
         </div>
+        <p class="form-note" id="nightsNote" style="margin-top:14px"></p>
 
         <button type="submit" class="btn btn-dark btn-wide" style="margin-top:32px">Send inquiry</button>
         <p class="form-note">No obligation. We reply with availability and a full quote.</p>
@@ -899,10 +902,24 @@ body.menu-open .drawer{clip-path:inset(0 0 0 0)}
    CONFIG — the only things you normally need to change
    ══════════════════════════════════════════════════════════════ */
 const CONFIG = {
-  /* Paste a Formspree (or similar) endpoint here and the form posts to it.
-     Leave empty and the form falls back to opening a pre-filled email,
-     so an inquiry is never lost.                                        */
+  /* ─────────────────────────────────────────────────────────────
+     WHERE INQUIRIES GO.
+
+     Option A — Web3Forms (no account needed, 2 minutes):
+       1. Go to web3forms.com, type ceibaencareyes@gmail.com, press
+          "Create Access Key". The key arrives by email.
+       2. Paste it into WEB3FORMS_KEY below. Done — every inquiry
+          lands in that inbox.
+
+     Option B — Formspree or anything else that accepts a POST:
+       Paste the endpoint URL into FORM_ENDPOINT and leave the key empty.
+
+     With both empty the form still works: it opens the visitor's mail
+     app with the inquiry written out, so nothing is ever lost.
+     ───────────────────────────────────────────────────────────── */
+  WEB3FORMS_KEY: '',
   FORM_ENDPOINT: '',
+
   EMAIL:   'ceibaencareyes@gmail.com',
   WHATSAPP:'525651100276',
   MAX_GUESTS: 18,
@@ -1025,13 +1042,25 @@ $('#bkForm').addEventListener('submit',e=>{
   $('#fGuests').value = $('#bkGuests').value;
   $('#fRooms').value  = $('#bkRooms').value;
   if($('#fIn').value){ $('#fOut').min=$('#fIn').value; }
+  refreshWa(); showNights();
   document.getElementById('inquire').scrollIntoView({behavior:'smooth'});
   setTimeout(()=>$('#fName').focus(),700);
 });
 
-/* ── inquiry text, shared by email + WhatsApp ── */
+/* ── nights + inquiry text, shared by email and WhatsApp ── */
+function nights(){
+  const a=$('#fIn').value, b=$('#fOut').value;
+  if(!a||!b) return '';
+  const n=Math.round((new Date(b)-new Date(a))/86400000);
+  return n>0 ? String(n) : '';
+}
+function showNights(){
+  const n=nights();
+  $('#nightsNote').textContent = n ? n+(n==='1'?' night':' nights')+' — minimum stay is 3 nights, 8 nights between 20 Dec and 10 Jan.' : '';
+}
 function summary(){
   const v=id=>($(id)?.value||'').trim();
+  const n=nights();
   return [
     'Casa La Ceiba — availability inquiry',
     '',
@@ -1040,7 +1069,7 @@ function summary(){
     'Phone: '     + (v('#fPhone')||'—'),
     'Country: '   + (v('#fCountry')||'—'),
     'Arrival: '   + (v('#fIn')||'—'),
-    'Departure: ' + (v('#fOut')||'—'),
+    'Departure: ' + (v('#fOut')||'—') + (n?' ('+n+' nights)':''),
     'Guests: '    + v('#fGuests'),
     'Bedrooms: '  + v('#fRooms'),
     '',
@@ -1052,8 +1081,8 @@ function refreshWa(){
 }
 refreshWa();
 $$('#inqForm input,#inqForm select,#inqForm textarea').forEach(el=>{
-  el.addEventListener('input',()=>{ el.closest('.field')?.classList.remove('error'); refreshWa(); });
-  el.addEventListener('change',refreshWa);
+  el.addEventListener('input',()=>{ el.closest('.field')?.classList.remove('error'); refreshWa(); showNights(); });
+  el.addEventListener('change',()=>{ refreshWa(); showNights(); });
 });
 
 /* ── submit ── */
@@ -1067,32 +1096,66 @@ $('#inqForm').addEventListener('submit',async e=>{
   if(!$('#fOut').value || $('#fOut').value<=$('#fIn').value) bad('#fOut');
   if(!ok){ toast('Please check the highlighted fields.'); $('.field.error input')?.focus(); return; }
 
+  /* honeypot: bots fill it, people never see it */
+  if($('#company').value){ return; }
+
   const btn=$('#inqForm button[type=submit]');
   const label=btn.textContent;
+  const v=id=>($(id)?.value||'').trim();
 
-  if(CONFIG.FORM_ENDPOINT){
-    btn.textContent='Sending…'; btn.disabled=true;
-    try{
-      const res=await fetch(CONFIG.FORM_ENDPOINT,{
+  const mailFallback=(note)=>{
+    window.location.href='mailto:'+CONFIG.EMAIL
+      +'?subject='+encodeURIComponent('Availability inquiry — Casa La Ceiba')
+      +'&body='+encodeURIComponent(summary());
+    toast(note);
+  };
+
+  if(!CONFIG.WEB3FORMS_KEY && !CONFIG.FORM_ENDPOINT){
+    mailFallback('Opening your email app with the inquiry ready to send.');
+    return;
+  }
+
+  btn.textContent='Sending…'; btn.disabled=true;
+  try{
+    let res;
+    if(CONFIG.WEB3FORMS_KEY){
+      res=await fetch('https://api.web3forms.com/submit',{
+        method:'POST',
+        headers:{'Content-Type':'application/json','Accept':'application/json'},
+        body:JSON.stringify({
+          access_key: CONFIG.WEB3FORMS_KEY,
+          subject: 'Casa La Ceiba — inquiry from ' + (v('#fName')||'a guest'),
+          from_name: 'Casa La Ceiba website',
+          name: v('#fName'),
+          email: v('#fEmail'),
+          phone: v('#fPhone'),
+          country: v('#fCountry'),
+          arrival: v('#fIn'),
+          departure: v('#fOut'),
+          nights: nights(),
+          guests: v('#fGuests'),
+          bedrooms: v('#fRooms'),
+          message: v('#fMsg'),
+          replyto: v('#fEmail')
+        })
+      });
+    }else{
+      res=await fetch(CONFIG.FORM_ENDPOINT,{
         method:'POST',
         headers:{'Accept':'application/json'},
         body:new FormData($('#inqForm'))
       });
-      if(!res.ok) throw new Error(res.status);
-      $('#inqForm').reset(); refreshWa();
-      toast('Thank you — we will be in touch within 24 hours.');
-    }catch(err){
-      window.location.href='mailto:'+CONFIG.EMAIL
-        +'?subject='+encodeURIComponent('Availability inquiry — Casa La Ceiba')
-        +'&body='+encodeURIComponent(summary());
-      toast('Opening your email app so nothing is lost.');
-    }finally{ btn.textContent=label; btn.disabled=false; }
-  }else{
-    window.location.href='mailto:'+CONFIG.EMAIL
-      +'?subject='+encodeURIComponent('Availability inquiry — Casa La Ceiba')
-      +'&body='+encodeURIComponent(summary());
-    toast('Opening your email app with the inquiry ready to send.');
-  }
+    }
+    const data=await res.json().catch(()=>({}));
+    if(!res.ok || data.success===false) throw new Error(data.message||res.status);
+    $('#inqForm').reset();
+    fill('#fGuests',1,CONFIG.MAX_GUESTS,8,'guest');
+    fill('#fRooms',CONFIG.MIN_BEDROOMS,CONFIG.MAX_BEDROOMS,4,'bedroom');
+    refreshWa();
+    toast('Thank you — we will be in touch within 24 hours.');
+  }catch(err){
+    mailFallback('We could not send it from here — opening your email app instead.');
+  }finally{ btn.textContent=label; btn.disabled=false; }
 });
 
 /* ── nav ── */
