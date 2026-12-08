@@ -78,7 +78,7 @@ def main():
         if os.path.exists(dest) and os.path.getsize(dest) > 1024:
             skipped += 1
             continue
-        src = REMOTE + n + ".jpg"
+        src = SOURCES.get(n, REMOTE + n + ".jpg")
         try:
             req = urllib.request.Request(src, headers={"User-Agent": UA})
             with urllib.request.urlopen(req, timeout=60) as r:
