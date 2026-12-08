@@ -200,7 +200,7 @@ def ld_business():
         "url": url(),
         "telephone": S["phone_mx"],
         "email": S["email"],
-        "image": [pabs(C.PAGES["home"]["hero"]), pabs("DSC_1113"), pabs("DSC_1220")],
+        "image": [pabs(C.PAGES["home"]["hero"]), pabs("DJI_0738"), pabs("DJI_0765")],
         "address": {
             "@type": "PostalAddress",
             "streetAddress": S["street"],
@@ -445,8 +445,8 @@ def page_home():
 
 {cta}
 """.format(hero=hero("home", full=True), booking=booking_bar(),
-           break1=C.P("Terraza-Noche-Cool"), cards=cards, suites=suites, beaches=beaches,
-           cta=cta_band("DSC_2808", "Your dates, our proposal",
+           break1=C.P("DJI_0769"), cards=cards, suites=suites, beaches=beaches,
+           cta=cta_band("TERRAZA-DAYBEDS", "Your dates, our proposal",
                         "Tell us when and how many. We reply with availability and a full quote, "
                         "usually within a few hours."))
 
@@ -500,8 +500,8 @@ def page_house():
 {cta}
 """.format(hero=hero("the-house"),
            crumb=crumb([("Home", "/"), ("The House", "/the-house/")]),
-           rows=rows, break1=C.P("Top-Top"), chips=chips,
-           cta=cta_band("DSC_1113", "See it for yourself",
+           rows=rows, break1=C.P("DJI_0738"), chips=chips,
+           cta=cta_band("Top-Top", "See it for yourself",
                         "The villa is rented in full, from four to seven bedrooms."))
 
     return render("the-house", body,
@@ -541,7 +541,7 @@ def page_suites():
 {cta}
 """.format(hero=hero("suites"), crumb=crumb([("Home", "/"), ("Suites", "/suites/")]),
            cards=cards,
-           cta=cta_band("DSC_1220", "Which rooms do you need?",
+           cta=cta_band("Terraza-Noche-Cool", "Which rooms do you need?",
                         "The house is rented from four to seven bedrooms. Tell us your group "
                         "and we will put together the right configuration."))
 
@@ -727,7 +727,7 @@ def page_careyes():
 
 {cta}
 """.format(hero=hero("careyes"), crumb=crumb([("Home", "/"), ("Careyes", "/careyes/")]),
-           beaches=beaches, break1=C.P("DSC_1479-2"), exp=exp, dining=dining, nums=nums,
+           beaches=beaches, break1=C.P("COAST-SUNSET"), exp=exp, dining=dining, nums=nums,
            cta=cta_band("DSC_2569", "Plan it with us",
                         "Tell us what you want out of the week and the concierge will build it "
                         "before you land."))
@@ -791,8 +791,8 @@ def page_service():
 
 {cta}
 """.format(hero=hero("service"), crumb=crumb([("Home", "/"), ("Service", "/service/")]),
-           inc=inc, break1=C.P("DSC_2510"), extra=extra, acc=acc,
-           cta=cta_band("DSC_1426-HDR", "Tell us how you like to travel",
+           inc=inc, break1=C.P("CORRIDOR-NIGHT"), extra=extra, acc=acc,
+           cta=cta_band("TERRAZA-SUNSET", "Tell us how you like to travel",
                         "The house adjusts to you, not the other way round."))
 
     faq = {

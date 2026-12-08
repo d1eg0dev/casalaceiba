@@ -30,6 +30,23 @@ OUT = os.path.join(ROOT, "assets", "img", "villa")
 REMOTE = "https://casalaceibacareyes.com/storage/2025/09/compressed_"
 UA = "Mozilla/5.0 (compatible; CasaLaCeibaSiteBuild/1.0)"
 
+# Photographs that live somewhere other than the 2025 shoot folder — mostly the
+# drone aerials, which are only in the older library.
+SOURCES = {
+    "DJI_0712": "https://casalaceibacareyes.com/storage/2022/12/DJI_0712.jpg",
+    "DJI_0719": "https://casalaceibacareyes.com/storage/2022/12/DJI_0719.jpg",
+    "DJI_0730": "https://casalaceibacareyes.com/storage/2022/12/DJI_0730.jpg",
+    "DJI_0738": "https://casalaceibacareyes.com/storage/2022/12/DJI_0738.jpg",
+    "DJI_0756": "https://casalaceibacareyes.com/storage/2022/12/DJI_0756.jpg",
+    "DJI_0765": "https://casalaceibacareyes.com/storage/2022/12/DJI_0765.jpg",
+    "DJI_0769": "https://casalaceibacareyes.com/storage/2022/12/DJI_0769.jpg",
+    "DJI_0773": "https://casalaceibacareyes.com/storage/2022/12/DJI_0773.jpg",
+    "TERRAZA-SUNSET":  "https://casalaceibacareyes.com/storage/2022/12/jpeg-optimizer-DSC_1592-scaled.jpg",
+    "TERRAZA-DAYBEDS": "https://casalaceibacareyes.com/storage/2022/12/jpeg-optimizer-DSC_1596.jpg",
+    "CORRIDOR-NIGHT":  "https://casalaceibacareyes.com/storage/2022/12/DSC_1670.jpg",
+    "COAST-SUNSET":    "https://casalaceibacareyes.com/storage/2022/07/a-Primera-TOP-1-scaled.jpg",
+}
+
 
 def photo_names():
     """Every photo name used anywhere in the content file."""

@@ -137,14 +137,14 @@ HOUSE_BLOCKS = [
         "title": "The pool",
         "text": "An infinity edge that reads as the line of the sea. Loungers, shade and, from "
                 "about five o'clock, the reason people stop talking.",
-        "photo": "DSC_1113",
+        "photo": "DJI_0773",
         "stat": "Infinity edge",
     },
     {
         "title": "The terrace",
         "text": "The widest room in the house has no walls. Hammocks at one end, long table at "
                 "the other, and the Pacific all along the front.",
-        "photo": "Terraza-Abierta-noche",
+        "photo": "TERRAZA-SUNSET",
         "stat": "Open all day",
     },
     {
@@ -165,7 +165,7 @@ HOUSE_BLOCKS = [
         "title": "Tennis & yoga",
         "text": "A full court on site, and a studio for the mornings you would rather stretch "
                 "than serve.",
-        "photo": "DSC_1846",
+        "photo": "DJI_0756",
         "stat": "On site",
     },
     {
@@ -179,9 +179,9 @@ HOUSE_BLOCKS = [
 
 # ── careyes ───────────────────────────────────────────────────────────────────
 BEACHES = [
-    {"name": "Playa Rosa",     "note": "Golden sand, calm water",       "time": "7 min",  "photo": "DSC_1473"},
+    {"name": "Playa Rosa",     "note": "Golden sand, calm water",       "time": "7 min",  "photo": "DJI_0765"},
     {"name": "Playa Teopa",    "note": "Cliffs, and almost no one",     "time": "10 min", "photo": "DSC_1479-2"},
-    {"name": "Playa Careyitos","note": "Reef, clear water, snorkelling","time": "15 min", "photo": "DSC_2596"},
+    {"name": "Playa Careyitos","note": "Reef, clear water, snorkelling","time": "15 min", "photo": "DJI_0730"},
     {"name": "Caleta Blanca",  "note": "A cove to yourselves",          "time": "10 min", "photo": "DSC_1656"},
 ]
 
@@ -193,7 +193,7 @@ EXPERIENCES = [
     {"title": "Wellness", "text": "Yoga as the sun goes down, spa treatments at the house, and "
                                   "a picnic set up on the sand for two.", "photo": "DSC_2569"},
     {"title": "Art & architecture", "text": "The Copa de Sol, the Careyes art scene and workshops "
-                                            "with the craftspeople who supply it.", "photo": "DSC_2715"},
+                                            "with the craftspeople who supply it.", "photo": "DJI_0719"},
 ]
 
 DINING = [
@@ -264,7 +264,7 @@ PAGES = {
         "title": "Casa La Ceiba — Private Villa in Costa Careyes, Jalisco",
         "desc": "A private oceanfront villa on Costa Careyes. Eight suites for up to 18 guests, "
                 "infinity pool, tennis court, and a full staff with chef and butler included.",
-        "hero": "DSC_1079",
+        "hero": "DSC_1113",
         "kicker": "Costa Careyes · Jalisco, Mexico",
         "h1": "Casa La Ceiba",
         "sub": "A private villa above the Pacific, staffed and yours alone.",
@@ -274,9 +274,9 @@ PAGES = {
         "title": "The House — Casa La Ceiba, Costa Careyes",
         "desc": "Designed by Diego Villaseñor: infinity pool, open terraces, courtyards, a "
                 "tennis court and a yoga studio above the Mexican Pacific.",
-        "hero": "DSC_1087",
+        "hero": "DJI_0712",
         "kicker": "The house",
-        "h1": "Built around a tree",
+        "h1": "Designed by Diego Villaseñor",
         "sub": "Soft lines, high ceilings and no clear line between inside and out.",
     },
     "suites": {
@@ -284,7 +284,7 @@ PAGES = {
         "title": "Suites & Bedrooms — Casa La Ceiba, Costa Careyes",
         "desc": "Five suites, two bedrooms and a media room, for up to 18 guests. Every room "
                 "with air conditioning, ceiling fan, closet and high-speed WiFi.",
-        "hero": "DSC_1220",
+        "hero": "DSC_1129",
         "kicker": "The rooms",
         "h1": "Eight rooms, one house",
         "sub": "Rented from four to seven bedrooms, never shared with anyone else.",
@@ -294,7 +294,7 @@ PAGES = {
         "title": "Careyes & Costalegre — What to Do Near Casa La Ceiba",
         "desc": "Beaches, restaurants and experiences on Costa Careyes: Playa Rosa, Teopa, "
                 "Careyitos, Caleta Blanca, and the Careyes art and architecture scene.",
-        "hero": "DSC_1473",
+        "hero": "DJI_0765",
         "kicker": "The destination",
         "h1": "Careyes",
         "sub": "An exclusive stretch of coast where luxury meets untamed nature.",
@@ -304,7 +304,7 @@ PAGES = {
         "title": "Service & Staff — Casa La Ceiba, Costa Careyes",
         "desc": "Chef, butler, bartender, housekeeping, concierge and gardener included. "
                 "Transfers, excursions, spa and events arranged on request.",
-        "hero": "DSC_2497-Edit",
+        "hero": "Terraza-Abierta-noche",
         "kicker": "The service",
         "h1": "The house works quietly",
         "sub": "A professional team, from early morning until late.",
@@ -314,7 +314,7 @@ PAGES = {
         "title": "Check Availability — Casa La Ceiba, Costa Careyes",
         "desc": "Tell us your dates and your group. We reply with availability and a full "
                 "quote, usually within a few hours and always within 24.",
-        "hero": "DSC_1611",
+        "hero": "DSC_2808",
         "kicker": "Inquire",
         "h1": "Tell us your dates",
         "sub": "A proposal built around your group, within 24 hours.",
