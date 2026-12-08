@@ -162,7 +162,8 @@
       } else {
         var parts = [];
         Object.keys(q).forEach(function (k) { if (q[k]) parts.push(k + '=' + encodeURIComponent(q[k])); });
-        window.location.href = (CFG.base || '/') + 'inquire/' + (parts.length ? '?' + parts.join('&') : '');
+        var base = (typeof CFG.base === 'string') ? CFG.base : '';
+        window.location.href = base + 'inquire/' + (parts.length ? '?' + parts.join('&') : '');
       }
     });
   }

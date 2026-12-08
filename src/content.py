@@ -37,13 +37,21 @@ FORM = {
 }
 
 # ── photography ───────────────────────────────────────────────────────────────
-# Base for the villa's photo library. `build.py` rewrites this to a local path
-# once the images have been vendored into the repo (see .github/workflows).
+# Where the photographs are served from.
+#
+#   remote  — straight from the WordPress media library (what we use today)
+#   local   — "assets/img/villa/" once `src/vendor_photos.py` has copied them
+#             into this repository. Switch to local BEFORE moving the domain,
+#             or the images disappear with the old site.
 PHOTO_BASE = "https://casalaceibacareyes.com/storage/2025/09/compressed_"
+# PHOTO_BASE = "assets/img/villa/"
 
 def P(name):
-    """Shorthand for a photo filename."""
-    return PHOTO_BASE + name + ".jpg"
+    """URL for a photo, usable in any page at any depth."""
+    if PHOTO_BASE.startswith("http"):
+        return PHOTO_BASE + name + ".jpg"
+    # local: build.py turns @@B@@ into the right number of ../ per page
+    return "@@B@@" + PHOTO_BASE.lstrip("/") + name + ".jpg"
 
 # ── the eight suites ──────────────────────────────────────────────────────────
 # ⚠ The photo assignment below is our best reading of the shoot. Confirm with

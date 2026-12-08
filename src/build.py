@@ -36,6 +36,14 @@ def url(path=""):
     return S["domain"].rstrip("/") + "/" + path.lstrip("/")
 
 
+def pabs(name):
+    """Absolute URL for a photo — metadata must never carry a relative path."""
+    u = C.P(name)
+    if u.startswith("http"):
+        return u
+    return url(u.replace("@@B@@", ""))
+
+
 def rel(depth):
     """Root-relative links work on a custom domain; keep them absolute-from-root."""
     return "/"
@@ -67,27 +75,27 @@ def icon(name):
 
 def nav_html(active):
     links = "".join(
-        '<a href="/%s/"%s>%s</a>' % (
+        '<a href="@@B@@%s/"%s>%s</a>' % (
             C.PAGES[k]["slug"], ' aria-current="page"' if k == active else "",
             esc(C.PAGES[k]["nav"]))
         for k in C.NAV)
     drawer = "".join(
-        '<a href="/%s/">%s</a>' % (C.PAGES[k]["slug"], esc(C.PAGES[k]["nav"]))
+        '<a href="@@B@@%s/">%s</a>' % (C.PAGES[k]["slug"], esc(C.PAGES[k]["nav"]))
         for k in C.NAV)
     return """
 <header class="nav" id="nav">
   <nav class="nav-links" aria-label="Main">{links}</nav>
-  <a class="wordmark" href="/"><b>{name}</b><span>{locality}</span></a>
+  <a class="wordmark" href="@@B@@"><b>{name}</b><span>{locality}</span></a>
   <div class="nav-right">
-    <a href="/inquire/" class="btn btn-light">Inquire</a>
+    <a href="@@B@@inquire/" class="btn btn-light">Inquire</a>
     <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
   </div>
 </header>
 
 <div class="drawer" id="drawer">
-  <a href="/">Home</a>
+  <a href="@@B@@">Home</a>
   {drawer}
-  <a href="/inquire/">Inquire</a>
+  <a href="@@B@@inquire/">Inquire</a>
   <div class="d-contact">
     <a href="tel:{tel_mx}">{phone_mx}</a>
     <a href="tel:{tel_us}">{phone_us}</a>
@@ -119,15 +127,15 @@ def cta_band(photo, heading, text):
   <div class="cta-body">
     <h2>{h}</h2>
     <p>{t}</p>
-    <a class="btn btn-light" href="/inquire/">Check availability</a>
+    <a class="btn btn-light" href="@@B@@inquire/">Check availability</a>
   </div>
 </section>""".format(img=C.P(photo), h=esc(heading), t=esc(text))
 
 
 def footer_html():
-    nav = "".join('<li><a href="/%s/">%s</a></li>' % (C.PAGES[k]["slug"], esc(C.PAGES[k]["nav"]))
+    nav = "".join('<li><a href="@@B@@%s/">%s</a></li>' % (C.PAGES[k]["slug"], esc(C.PAGES[k]["nav"]))
                   for k in C.NAV)
-    suites = "".join('<li><a href="/suites/%s/">%s</a></li>' % (s["slug"], esc(s["name"]))
+    suites = "".join('<li><a href="@@B@@suites/%s/">%s</a></li>' % (s["slug"], esc(s["name"]))
                      for s in C.SUITES[:5])
     return """
 <footer class="footer">
@@ -138,8 +146,8 @@ def footer_html():
         <p style="margin-top:14px;max-width:32ch;font-size:14px">A private villa on Costa Careyes,
           Jalisco — the Mexican Pacific.</p>
       </div>
-      <div><p class="f-title">Explore</p><ul>{nav}<li><a href="/inquire/">Inquire</a></li></ul></div>
-      <div><p class="f-title">Suites</p><ul>{suites}<li><a href="/suites/">All eight</a></li></ul></div>
+      <div><p class="f-title">Explore</p><ul>{nav}<li><a href="@@B@@inquire/">Inquire</a></li></ul></div>
+      <div><p class="f-title">Suites</p><ul>{suites}<li><a href="@@B@@suites/">All eight</a></li></ul></div>
       <div><p class="f-title">Contact</p><ul>
         <li><a href="tel:{tel_mx}">{phone_mx}</a></li>
         <li><a href="tel:{tel_us}">{phone_us}</a></li>
@@ -156,7 +164,7 @@ def footer_html():
 
 <div class="mcta" id="mcta">
   <a href="https://wa.me/{wa}" target="_blank" rel="noopener">WhatsApp</a>
-  <a href="/inquire/">Check availability</a>
+  <a href="@@B@@inquire/">Check availability</a>
 </div>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo">
@@ -192,7 +200,7 @@ def ld_business():
         "url": url(),
         "telephone": S["phone_mx"],
         "email": S["email"],
-        "image": [C.P(C.PAGES["home"]["hero"]), C.P("DSC_1113"), C.P("DSC_1220")],
+        "image": [pabs(C.PAGES["home"]["hero"]), pabs("DSC_1113"), pabs("DSC_1220")],
         "address": {
             "@type": "PostalAddress",
             "streetAddress": S["street"],
@@ -236,7 +244,7 @@ def ld_suite(s):
         "name": s["name"],
         "description": s["summary"],
         "url": url("suites/%s/" % s["slug"]),
-        "image": [C.P(p) for p in s["photos"]],
+        "image": [pabs(p) for p in s["photos"]],
         "containedInPlace": {"@type": "LodgingBusiness", "name": S["name"], "@id": url("#villa")},
         "amenityFeature": [
             {"@type": "LocationFeatureSpecification", "name": f, "value": True} for f in s["features"]
@@ -256,7 +264,7 @@ SHELL = """<!DOCTYPE html>
 <link rel="canonical" href="{canonical}">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#1B1E19">
-<link rel="icon" href="/assets/favicon.png">
+<link rel="icon" href="@@B@@assets/favicon.png">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{site}">
@@ -276,7 +284,7 @@ SHELL = """<!DOCTYPE html>
 {preconnect}
 <link rel="preload" as="image" href="{ogimage}" fetchpriority="high">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="@@B@@assets/css/site.css">
 
 {jsonld}
 </head>
@@ -285,7 +293,7 @@ SHELL = """<!DOCTYPE html>
 {body}
 {footer}
 <script>window.CEIBA={cfg};</script>
-<script src="/assets/js/site.js" defer></script>
+<script src="@@B@@assets/js/site.js" defer></script>
 </body>
 </html>
 """
@@ -304,7 +312,7 @@ def render(key, body, jsonld, bodyclass="", title=None, desc=None, canonical=Non
         "maxGuests": S["max_guests"],
         "minBedrooms": S["min_bedrooms"],
         "maxBedrooms": S["max_bedrooms"],
-        "base": "/",
+        "base": "@@B@@",
     }
     pre = ""
     if C.PHOTO_BASE.startswith("http"):
@@ -314,7 +322,7 @@ def render(key, body, jsonld, bodyclass="", title=None, desc=None, canonical=Non
         title=esc(title or page.get("title", S["name"])),
         desc=esc(desc or page.get("desc", "")),
         canonical=canonical or url(page.get("slug", "") + ("/" if page.get("slug") else "")),
-        ogimage=ogimage or C.P(page.get("hero", "DSC_1079")),
+        ogimage=ogimage or pabs(page.get("hero", "DSC_1079")),
         site=esc(S["name"]), locality=esc(S["locality"]),
         preconnect=pre, jsonld=blocks, nav=nav_html(key), body=body,
         footer=footer_html(), cfg=json.dumps(cfg, ensure_ascii=False),
@@ -345,7 +353,7 @@ def crumb(trail):
         if i == len(trail) - 1:
             bits.append("<span aria-current='page'>%s</span>" % esc(n))
         else:
-            bits.append('<a href="/%s">%s</a>' % (u.lstrip("/"), esc(n)))
+            bits.append('<a href="@@B@@%s">%s</a>' % (u.lstrip("/"), esc(n)))
     return '<nav class="crumb" aria-label="Breadcrumb">%s</nav>' % "<span>/</span>".join(bits)
 
 
@@ -363,7 +371,7 @@ def page_home():
         for b in C.HOUSE_BLOCKS[:3])
 
     suites = "".join("""
-      <a class="suite-card" href="/suites/{slug}/">
+      <a class="suite-card" href="@@B@@suites/{slug}/">
         <div class="shot"><span class="n">{n}</span>
           <img src="{img}" alt="{alt}" loading="lazy"></div>
         <h3>{name}</h3><p>{sum}</p>
@@ -409,7 +417,7 @@ def page_home():
   <div class="wrap">
     <div class="shead rv">
       <div><p class="eyebrow">The house</p><h2>Where the jungle stops</h2></div>
-      <a class="btn btn-outline" href="/the-house/">See the house</a>
+      <a class="btn btn-outline" href="@@B@@the-house/">See the house</a>
     </div>
     <div class="cards rv">{cards}</div>
   </div>
@@ -419,7 +427,7 @@ def page_home():
   <div class="wrap">
     <div class="shead rv">
       <div><p class="eyebrow">The rooms</p><h2>Eight rooms, one house</h2></div>
-      <a class="btn btn-light" href="/suites/">All eight suites</a>
+      <a class="btn btn-light" href="@@B@@suites/">All eight suites</a>
     </div>
     <div class="rail rv" data-rail="suites">{suites}</div>
   </div>
@@ -429,7 +437,7 @@ def page_home():
   <div class="wrap">
     <div class="shead rv">
       <div><p class="eyebrow">The destination</p><h2>Four beaches, fifteen minutes</h2></div>
-      <a class="btn btn-outline" href="/careyes/">Explore Careyes</a>
+      <a class="btn btn-outline" href="@@B@@careyes/">Explore Careyes</a>
     </div>
     <div class="cards rv">{beaches}</div>
   </div>
@@ -502,7 +510,7 @@ def page_house():
 
 def page_suites():
     cards = "".join("""
-      <a class="suite-card rv" href="/suites/{slug}/">
+      <a class="suite-card rv" href="@@B@@suites/{slug}/">
         <div class="shot"><span class="n">{n}</span>
           <img src="{img}" alt="{alt}" loading="lazy"></div>
         <h3>{name}</h3><p>{sum}</p>
@@ -562,7 +570,7 @@ def page_suite(s, idx):
 
     others = [x for x in C.SUITES if x["slug"] != s["slug"]][:4]
     more = "".join("""
-      <a class="suite-card" href="/suites/{slug}/">
+      <a class="suite-card" href="@@B@@suites/{slug}/">
         <div class="shot"><img src="{img}" alt="{alt}" loading="lazy"></div>
         <h3>{name}</h3><p>{sum}</p>
       </a>""".format(slug=o["slug"], img=C.P(o["photos"][0]),
@@ -609,9 +617,9 @@ def page_suite(s, idx):
 
 <section class="section tight">
   <div class="wrap" style="display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap">
-    <a class="btn btn-outline" href="/suites/{prev}/">&lsaquo; {prevname}</a>
-    <a class="btn btn-dark" href="/inquire/?suite={q}">Inquire about {name}</a>
-    <a class="btn btn-outline" href="/suites/{next}/">{nextname} &rsaquo;</a>
+    <a class="btn btn-outline" href="@@B@@suites/{prev}/">&lsaquo; {prevname}</a>
+    <a class="btn btn-dark" href="@@B@@inquire/?suite={q}">Inquire about {name}</a>
+    <a class="btn btn-outline" href="@@B@@suites/{next}/">{nextname} &rsaquo;</a>
   </div>
 </section>
 
@@ -619,7 +627,7 @@ def page_suite(s, idx):
   <div class="wrap">
     <div class="shead rv">
       <div><p class="eyebrow">The other rooms</p><h2>Keep looking</h2></div>
-      <a class="btn btn-outline" href="/suites/">All eight</a>
+      <a class="btn btn-outline" href="@@B@@suites/">All eight</a>
     </div>
     <div class="rail rv" data-rail="more">{more}</div>
   </div>
@@ -641,7 +649,7 @@ def page_suite(s, idx):
                                   (s["name"], "suites/%s/" % s["slug"])])],
                   title=title, desc=desc,
                   canonical=url("suites/%s/" % s["slug"]),
-                  ogimage=C.P(s["photos"][0]))
+                  ogimage=pabs(s["photos"][0]))
 
 
 def page_careyes():
@@ -873,10 +881,18 @@ def page_inquire():
 
 
 def write(path, text):
+    """Write a page, resolving @@B@@ to the right number of ../ for its depth.
+
+    Using a relative prefix instead of a leading / means the identical build
+    works both at https://user.github.io/casalaceiba/ (review link) and at
+    https://casalaceibacareyes.com/ (the real domain). Nothing to switch.
+    """
     full = os.path.join(ROOT, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
+    depth = path.count("/")            # index.html → 0, suites/x/index.html → 2
+    prefix = "../" * depth
     with open(full, "w", encoding="utf-8") as f:
-        f.write(text)
+        f.write(text.replace("@@B@@", prefix))
     print("  ·", path)
 
 
@@ -922,8 +938,11 @@ def main():
     # old WordPress paths
     for old, new in C.REDIRECTS.items():
         write("%s/index.html" % old,
-              REDIRECT_TPL.format(name=esc(S["name"]), to=new, canon=url(new)))
-    write("404.html", REDIRECT_TPL.format(name=esc(S["name"]), to="/", canon=url()))
+              REDIRECT_TPL.format(name=esc(S["name"]),
+                                  to="@@B@@" + new.lstrip("/"), canon=url(new)))
+    # 404 lives at the root; on a project URL the server serves the account-wide
+    # 404, so keep this one absolute-from-root and harmless either way.
+    write("404.html", REDIRECT_TPL.format(name=esc(S["name"]), to="@@B@@", canon=url()))
 
     # sitemap
     paths = ["", "the-house/", "suites/", "careyes/", "service/", "inquire/"] + \
